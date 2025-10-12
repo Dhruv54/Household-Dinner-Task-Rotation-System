@@ -24,7 +24,7 @@ export default function Settings() {
   const handleSubmit = async e => {
     e.preventDefault();
     setSaving(true);
-    
+
     try {
       // Update user profile
       const res = await fetch(`/api/users/${session.user.id}`, {
@@ -39,7 +39,7 @@ export default function Settings() {
         alert('Failed to update settings');
       }
     } catch (error) {
-      console.error('Error updating settings:', error);
+      //console.error('Error updating settings:', error);
       alert('An error occurred');
     } finally {
       setSaving(false);
@@ -69,9 +69,7 @@ export default function Settings() {
             <Input
               label="Name"
               value={formData.name}
-              onChange={e =>
-                setFormData({ ...formData, name: e.target.value })
-              }
+              onChange={e => setFormData({ ...formData, name: e.target.value })}
               required
             />
 
@@ -142,4 +140,3 @@ export default function Settings() {
     </div>
   );
 }
-

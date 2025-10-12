@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
-import Card, { CardHeader, CardBody } from '@/components/UI/Card';
+import Card, { CardBody } from '@/components/UI/Card';
 import Button from '@/components/UI/Button';
 import { FileText, Plus, Download } from 'lucide-react';
 import { format } from 'date-fns';
@@ -21,6 +21,7 @@ export default function Reports() {
     if (status === 'authenticated') {
       fetchReports();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
   const fetchReports = async () => {
@@ -31,7 +32,7 @@ export default function Reports() {
         setReports(data.reports);
       }
     } catch (error) {
-      console.error('Failed to fetch reports:', error);
+      //console.error('Failed to fetch reports:', error);
     } finally {
       setLoading(false);
     }
@@ -136,4 +137,3 @@ export default function Reports() {
     </div>
   );
 }
-

@@ -16,17 +16,19 @@ describe('Login Page', () => {
 
   it('renders login form', () => {
     render(<Login />);
-    
+
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /sign in/i })
+    ).toBeInTheDocument();
   });
 
   it('handles form submission', async () => {
     signIn.mockResolvedValue({ error: null });
-    
+
     render(<Login />);
-    
+
     const emailInput = screen.getByLabelText(/email/i);
     const passwordInput = screen.getByLabelText(/password/i);
     const submitButton = screen.getByRole('button', { name: /sign in/i });
@@ -46,9 +48,9 @@ describe('Login Page', () => {
 
   it('displays error message on failed login', async () => {
     signIn.mockResolvedValue({ error: 'Invalid credentials' });
-    
+
     render(<Login />);
-    
+
     const emailInput = screen.getByLabelText(/email/i);
     const passwordInput = screen.getByLabelText(/password/i);
     const submitButton = screen.getByRole('button', { name: /sign in/i });
@@ -58,8 +60,9 @@ describe('Login Page', () => {
     fireEvent.click(submitButton);
 
     await waitFor(() => {
-      expect(screen.getByText(/invalid email or password/i)).toBeInTheDocument();
+      expect(
+        screen.getByText(/invalid email or password/i)
+      ).toBeInTheDocument();
     });
   });
 });
-

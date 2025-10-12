@@ -51,6 +51,7 @@ In the rotation page, admins now have a **"Clear All"** button to delete all rot
 ### 2. Smart Rotation Generation
 
 When you try to generate a rotation:
+
 - ✅ Checks if 6 users exist
 - ✅ Checks if 6 tasks exist
 - ✅ If rotation exists, offers to clear and regenerate
@@ -76,6 +77,7 @@ npm run seed
 ### Issue 1: Broken References
 
 The rotation was created with references to users/tasks that either:
+
 - Didn't exist in the database
 - Were in the wrong format
 
@@ -91,7 +93,8 @@ No way to delete existing rotations from the UI.
 
 Sentry was logging warnings about API resolution.
 
-**Fix:** 
+**Fix:**
+
 - Set `SENTRY_IGNORE_API_RESOLUTION_ERROR=1`
 - Updated `next.config.js` to `next.config.mjs`
 
@@ -106,6 +109,7 @@ npm run verify-db
 ```
 
 **Expected output:**
+
 ```
 ✅ Successfully connected to MongoDB!
 📊 Document counts:
@@ -115,6 +119,7 @@ npm run verify-db
 ```
 
 If you see 0 users or tasks, run:
+
 ```bash
 npm run seed
 ```
@@ -191,6 +196,7 @@ DELETE /api/rotation/clear
 **Admin only**. Deletes all rotations.
 
 **Response:**
+
 ```json
 {
   "message": "All rotations cleared successfully",
@@ -224,6 +230,7 @@ Press F12 and look for errors in the Console tab.
 ### Still Stuck?
 
 1. Run full reset:
+
    ```bash
    npm run clear-rotations
    npm run seed
@@ -240,10 +247,10 @@ Press F12 and look for errors in the Console tab.
 ---
 
 **You should now be able to:**
+
 - ✅ Generate rotations without errors
 - ✅ See the rotation table properly
 - ✅ Clear and regenerate as needed
 - ✅ No more Sentry warnings
 
 **Enjoy your working rotation system! 🎉**
-

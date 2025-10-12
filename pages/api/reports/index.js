@@ -19,72 +19,64 @@ async function handler(req, res) {
 }
 
 async function getReports(req, res) {
-  try {
-    const query = {};
+  const query = {};
 
-    if (req.query.type) {
-      query.type = req.query.type;
-    }
-
-    // Members can only see public reports
-    if (req.user.role === 'member') {
-      query.isPublic = true;
-    }
-
-    const reports = await Report.find(query)
-      .populate('generatedBy', 'name email')
-      .populate('data.userStats.user', 'name')
-      .populate('data.taskStats.task', 'name')
-      .sort({ createdAt: -1 })
-      .limit(50)
-      .lean();
-
-    await AuditService.log({
-      user: req.user,
-      action: 'READ',
-      resource: 'Report',
-      ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
-      userAgent: req.headers['user-agent'],
-    });
-
-    return res.status(200).json({ reports });
-  } catch (error) {
-    throw error;
+  if (req.query.type) {
+    query.type = req.query.type;
   }
+
+  // Members can only see public reports
+  if (req.user.role === 'member') {
+    query.isPublic = true;
+  }
+
+  const reports = await Report.find(query)
+    .populate('generatedBy', 'name email')
+    .populate('data.userStats.user', 'name')
+    .populate('data.taskStats.task', 'name')
+    .sort({ createdAt: -1 })
+    .limit(50)
+    .lean();
+
+  await AuditService.log({
+    user: req.user,
+    action: 'READ',
+    resource: 'Report',
+    ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+    userAgent: req.headers['user-agent'],
+  });
+
+  return res.status(200).json({ reports });
 }
 
 async function createReport(req, res) {
-  try {
-    const validated = await reportCreateSchema.parseAsync(req.body);
-    
-    // Generate report data based on type
-    const reportData = await generateReportData(
-      validated.type,
-      validated.period.startDate,
-      validated.period.endDate
-    );
+  const validated = await reportCreateSchema.parseAsync(req.body);
 
-    const report = await Report.create({
-      ...validated,
-      data: reportData.data,
-      insights: reportData.insights,
-      generatedBy: req.user.id,
-    });
+  // Generate report data based on type
+  const reportData = await generateReportData(
+    validated.type,
+    validated.period.startDate,
+    validated.period.endDate
+  );
 
-    await AuditService.log({
-      user: req.user,
-      action: 'CREATE',
-      resource: 'Report',
-      resourceId: report._id,
-      details: { type: report.type, title: report.title },
-      ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
-      userAgent: req.headers['user-agent'],
-    });
+  const report = await Report.create({
+    ...validated,
+    data: reportData.data,
+    insights: reportData.insights,
+    generatedBy: req.user.id,
+  });
 
-    return res.status(201).json({ report });
-  } catch (error) {
-    throw error;
-  }
+  await AuditService.log({
+    user: req.user,
+    action: 'CREATE',
+    resource: 'Report',
+    resourceId: report._id,
+    details: { type: report.type, title: report.title },
+    ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+    userAgent: req.headers['user-agent'],
+  });
+
+  return res.status(201).json({ report });
 }
 
 async function generateReportData(type, startDate, endDate) {
@@ -113,9 +105,10 @@ async function generateReportData(type, startDate, endDate) {
     });
   });
 
-  data.completionRate = data.totalTasks > 0 
-    ? ((data.completedTasks / data.totalTasks) * 100).toFixed(2)
-    : 0;
+  data.completionRate =
+    data.totalTasks > 0
+      ? ((data.completedTasks / data.totalTasks) * 100).toFixed(2)
+      : 0;
 
   if (data.completionRate < 70) {
     insights.push({
@@ -128,10 +121,11 @@ async function generateReportData(type, startDate, endDate) {
   return { data, insights };
 }
 
-export default asyncHandler(withAuth(async (req, res) => {
-  if (req.method === 'POST') {
-    return withAdmin(handler)(req, res);
-  }
-  return handler(req, res);
-}));
-
+export default asyncHandler(
+  withAuth(async (req, res) => {
+    if (req.method === 'POST') {
+      return withAdmin(handler)(req, res);
+    }
+    return handler(req, res);
+  })
+);

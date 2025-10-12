@@ -10,7 +10,7 @@ export default function Button({
   ...props
 }) {
   const baseClasses = 'btn';
-  
+
   const variantClasses = {
     primary: 'btn-primary',
     secondary: 'btn-secondary',
@@ -67,4 +67,3 @@ export default function Button({
     </motion.button>
   );
 }
-

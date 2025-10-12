@@ -1,9 +1,4 @@
-export default function Input({
-  label,
-  error,
-  className = '',
-  ...props
-}) {
+export default function Input({ label, error, className = '', ...props }) {
   return (
     <div className="mb-4">
       {label && <label className="label">{label}</label>}
@@ -16,12 +11,7 @@ export default function Input({
   );
 }
 
-export function TextArea({
-  label,
-  error,
-  className = '',
-  ...props
-}) {
+export function TextArea({ label, error, className = '', ...props }) {
   return (
     <div className="mb-4">
       {label && <label className="label">{label}</label>}
@@ -60,4 +50,3 @@ export function Select({
     </div>
   );
 }
-

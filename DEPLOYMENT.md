@@ -62,6 +62,7 @@ Before deploying, ensure you have:
 6. Replace `<dbname>` with `household-rotation`
 
 Example:
+
 ```
 mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/household-rotation?retryWrites=true&w=majority
 ```
@@ -71,6 +72,7 @@ mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/household-rotation?re
 ### Method 1: Import from GitHub (Recommended)
 
 1. **Push to GitHub**
+
    ```bash
    git init
    git add .
@@ -279,12 +281,14 @@ Monitor these metrics:
 ### Build Fails
 
 **Error**: "Module not found"
+
 ```bash
 # Solution: Clear cache and rebuild
 vercel --force
 ```
 
 **Error**: "Environment variable missing"
+
 ```bash
 # Solution: Check all required env vars are set in Vercel
 ```
@@ -292,6 +296,7 @@ vercel --force
 ### Database Connection Fails
 
 **Error**: "MongoNetworkError"
+
 ```bash
 # Solutions:
 # 1. Check MongoDB Atlas network access (allow all IPs for Vercel)
@@ -302,6 +307,7 @@ vercel --force
 ### Authentication Issues
 
 **Error**: "Invalid credentials"
+
 ```bash
 # Solutions:
 # 1. Verify NEXTAUTH_URL matches your domain
@@ -312,6 +318,7 @@ vercel --force
 ### Google Apps Script Not Sending Emails
 
 **Error**: "API returned 401"
+
 ```bash
 # Solutions:
 # 1. Verify API_KEY matches your deployed API_SECRET_KEY
@@ -320,6 +327,7 @@ vercel --force
 ```
 
 **Error**: "No assignments for today"
+
 ```bash
 # Solutions:
 # 1. Generate a rotation in your app
@@ -330,6 +338,7 @@ vercel --force
 ### Performance Issues
 
 **Slow Page Loads**
+
 ```bash
 # Solutions:
 # 1. Enable Next.js Image Optimization
@@ -373,4 +382,3 @@ Need help? Check:
 ---
 
 **Congratulations on deploying your app! 🎉**
-

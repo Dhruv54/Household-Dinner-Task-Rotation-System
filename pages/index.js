@@ -31,6 +31,7 @@ export default function Dashboard() {
     if (status === 'authenticated') {
       fetchDashboardData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
   const fetchDashboardData = async () => {
@@ -44,7 +45,7 @@ export default function Dashboard() {
 
       setLoading(false);
     } catch (error) {
-      console.error('Failed to fetch dashboard data:', error);
+      //console.error('Failed to fetch dashboard data:', error);
       setLoading(false);
     }
   };
@@ -230,4 +231,3 @@ function StatsCard({ title, value, icon: Icon, color }) {
     </motion.div>
   );
 }
-

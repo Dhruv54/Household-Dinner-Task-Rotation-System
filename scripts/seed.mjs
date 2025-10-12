@@ -11,38 +11,47 @@ const __dirname = dirname(__filename);
 dotenv.config({ path: join(__dirname, '../.env.local') });
 
 // Define schemas inline for seeding
-const UserSchema = new mongoose.Schema({
-  name: String,
-  email: { type: String, unique: true },
-  password: String,
-  role: { type: String, default: 'member' },
-  phoneNumber: String,
-  isActive: { type: Boolean, default: true },
-}, { timestamps: true });
+const UserSchema = new mongoose.Schema(
+  {
+    name: String,
+    email: { type: String, unique: true },
+    password: String,
+    role: { type: String, default: 'member' },
+    phoneNumber: String,
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
 
-const TaskSchema = new mongoose.Schema({
-  name: String,
-  description: String,
-  estimatedDuration: Number,
-  priority: String,
-  category: String,
-  isActive: { type: Boolean, default: true },
-}, { timestamps: true });
+const TaskSchema = new mongoose.Schema(
+  {
+    name: String,
+    description: String,
+    estimatedDuration: Number,
+    priority: String,
+    category: String,
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
 
-const RecipeSchema = new mongoose.Schema({
-  name: String,
-  description: String,
-  ingredients: Array,
-  instructions: Array,
-  prepTime: Number,
-  cookTime: Number,
-  servings: Number,
-  difficulty: String,
-  cuisine: String,
-  tags: [String],
-  createdBy: mongoose.Schema.Types.ObjectId,
-  isActive: { type: Boolean, default: true },
-}, { timestamps: true });
+const RecipeSchema = new mongoose.Schema(
+  {
+    name: String,
+    description: String,
+    ingredients: Array,
+    instructions: Array,
+    prepTime: Number,
+    cookTime: Number,
+    servings: Number,
+    difficulty: String,
+    cuisine: String,
+    tags: [String],
+    createdBy: mongoose.Schema.Types.ObjectId,
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
 
 async function seed() {
   try {
@@ -53,7 +62,8 @@ async function seed() {
     // Get or create models
     const User = mongoose.models.User || mongoose.model('User', UserSchema);
     const Task = mongoose.models.Task || mongoose.model('Task', TaskSchema);
-    const Recipe = mongoose.models.Recipe || mongoose.model('Recipe', RecipeSchema);
+    const Recipe =
+      mongoose.models.Recipe || mongoose.model('Recipe', RecipeSchema);
 
     // Clear existing data
     await User.deleteMany({});
@@ -76,8 +86,14 @@ async function seed() {
     // Create member users
     const memberPassword = await bcrypt.hash('member123', 12);
     const members = [];
-    const memberNames = ['Alice Johnson', 'Bob Smith', 'Carol Williams', 'David Brown', 'Emma Davis'];
-    
+    const memberNames = [
+      'Alice Johnson',
+      'Bob Smith',
+      'Carol Williams',
+      'David Brown',
+      'Emma Davis',
+    ];
+
     for (let i = 0; i < 5; i++) {
       const member = await User.create({
         name: memberNames[i],
@@ -152,7 +168,10 @@ async function seed() {
           { name: 'Parmesan', quantity: '100', unit: 'g' },
         ],
         instructions: [
-          { step: 1, description: 'Cook pasta according to package instructions' },
+          {
+            step: 1,
+            description: 'Cook pasta according to package instructions',
+          },
           { step: 2, description: 'Fry bacon until crispy' },
           { step: 3, description: 'Mix eggs with cheese' },
           { step: 4, description: 'Combine all ingredients while hot' },
@@ -240,4 +259,3 @@ async function seed() {
 }
 
 seed();
-

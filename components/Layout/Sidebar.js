@@ -28,9 +28,7 @@ export default function Sidebar({ onClose }) {
       {/* Logo */}
       <div className="flex h-16 items-center justify-between px-4">
         <Link href="/">
-          <span className="text-2xl font-bold text-white">
-            DinnerRotation
-          </span>
+          <span className="text-2xl font-bold text-white">DinnerRotation</span>
         </Link>
         {onClose && (
           <button
@@ -88,4 +86,3 @@ export default function Sidebar({ onClose }) {
     </div>
   );
 }
-

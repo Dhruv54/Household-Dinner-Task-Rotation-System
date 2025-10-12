@@ -25,6 +25,7 @@ NODE_ENV=development
 ```
 
 **Generate secure secrets:**
+
 ```bash
 # On Mac/Linux
 openssl rand -base64 32
@@ -42,12 +43,14 @@ npm run verify-db
 ```
 
 This will check:
+
 - ✅ MongoDB connection
 - ✅ Available collections
 - ✅ User count
 - ✅ Admin user exists
 
 **Expected output:**
+
 ```
 ✅ Successfully connected to MongoDB!
 📦 Available collections:
@@ -68,6 +71,7 @@ npm run seed
 ```
 
 **Expected output:**
+
 ```
 ✅ Connected to MongoDB
 🗑️  Cleared existing data
@@ -91,6 +95,7 @@ npm run dev
 Navigate to: http://localhost:3000/login
 
 **Credentials:**
+
 - Email: `admin@household.com`
 - Password: `admin123`
 
@@ -101,6 +106,7 @@ Navigate to: http://localhost:3000/login
 ### Issue: "Cannot connect to MongoDB"
 
 **Symptoms:**
+
 ```
 Error: connect ECONNREFUSED 127.0.0.1:27017
 ```
@@ -122,6 +128,7 @@ Error: connect ECONNREFUSED 127.0.0.1:27017
 #### Option 2: Install MongoDB Locally
 
 **On Mac:**
+
 ```bash
 brew tap mongodb/brew
 brew install mongodb-community
@@ -129,12 +136,14 @@ brew services start mongodb-community
 ```
 
 **On Ubuntu:**
+
 ```bash
 sudo apt-get install mongodb
 sudo systemctl start mongodb
 ```
 
 **On Windows:**
+
 - Download from [MongoDB Download Center](https://www.mongodb.com/try/download/community)
 - Run installer
 - Start MongoDB service
@@ -144,11 +153,13 @@ sudo systemctl start mongodb
 **Solution:**
 
 1. Check if database was actually seeded:
+
    ```bash
    npm run verify-db
    ```
 
 2. If not, clear and re-seed:
+
    ```bash
    npm run seed
    ```
@@ -158,6 +169,7 @@ sudo systemctl start mongodb
 ### Issue: "NEXTAUTH_SECRET not set"
 
 **Symptoms:**
+
 ```
 Error: Please define NEXTAUTH_SECRET environment variable
 ```
@@ -165,11 +177,13 @@ Error: Please define NEXTAUTH_SECRET environment variable
 **Solution:**
 
 1. Generate a secret:
+
    ```bash
    openssl rand -base64 32
    ```
 
 2. Add to `.env.local`:
+
    ```
    NEXTAUTH_SECRET=your-generated-secret-here
    ```
@@ -181,11 +195,13 @@ Error: Please define NEXTAUTH_SECRET environment variable
 **Check:**
 
 1. Verify bcrypt is installed:
+
    ```bash
    npm list bcryptjs
    ```
 
 2. If not installed:
+
    ```bash
    npm install bcryptjs
    ```
@@ -200,17 +216,20 @@ Error: Please define NEXTAUTH_SECRET environment variable
 **Solution:**
 
 **On Mac/Linux:**
+
 ```bash
 lsof -ti:3000 | xargs kill -9
 ```
 
 **On Windows:**
+
 ```bash
 netstat -ano | findstr :3000
 taskkill /PID <PID_NUMBER> /F
 ```
 
 **Or use different port:**
+
 ```bash
 PORT=3001 npm run dev
 ```
@@ -222,6 +241,7 @@ PORT=3001 npm run dev
 Enable detailed logging:
 
 ### 1. Update `.env.local`:
+
 ```bash
 NODE_ENV=development
 DEBUG=*
@@ -230,11 +250,13 @@ DEBUG=*
 ### 2. Check Network Tab in Browser
 
 Open DevTools → Network → Check the response from:
+
 ```
 POST /api/auth/callback/credentials
 ```
 
 **Expected successful response:**
+
 ```json
 {
   "url": "http://localhost:3000/"
@@ -242,6 +264,7 @@ POST /api/auth/callback/credentials
 ```
 
 **Error response (401):**
+
 ```json
 {
   "error": "CredentialsSignin"
@@ -251,6 +274,7 @@ POST /api/auth/callback/credentials
 ### 3. Check Server Console
 
 Look for these messages:
+
 ```
 ✅ Connected to MongoDB
 ✅ User found: admin@household.com
@@ -258,15 +282,19 @@ Look for these messages:
 ```
 
 If you see:
+
 ```
 ❌ User not found
 ```
+
 → Run `npm run seed`
 
 If you see:
+
 ```
 ❌ Password invalid
 ```
+
 → User exists but password is wrong. Re-seed database.
 
 ---
@@ -293,6 +321,7 @@ db.users.find({ email: "admin@household.com" })
 ```
 
 **Expected output:**
+
 ```javascript
 {
   _id: ObjectId("..."),
@@ -323,6 +352,7 @@ db.users.find({ email: "admin@household.com" })
 ### Get Help:
 
 1. Run diagnostic:
+
    ```bash
    npm run verify-db
    ```
@@ -363,8 +393,8 @@ npm run dev
 ---
 
 **Remember:** The default credentials after seeding are:
+
 - **Email:** `admin@household.com`
 - **Password:** `admin123`
 
 If these don't work, the database wasn't seeded properly. Run `npm run seed` again.
-

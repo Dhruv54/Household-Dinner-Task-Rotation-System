@@ -70,4 +70,3 @@ AuditLogSchema.index({ createdAt: -1 });
 
 export default mongoose.models.AuditLog ||
   mongoose.model('AuditLog', AuditLogSchema);
-

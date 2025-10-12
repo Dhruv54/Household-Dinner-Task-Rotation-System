@@ -1,7 +1,13 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
-export default function Modal({ isOpen, onClose, title, children, size = 'md' }) {
+export default function Modal({
+  isOpen,
+  onClose,
+  title,
+  children,
+  size = 'md',
+}) {
   const sizeClasses = {
     sm: 'max-w-md',
     md: 'max-w-lg',
@@ -50,4 +56,3 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' })
     </AnimatePresence>
   );
 }
-

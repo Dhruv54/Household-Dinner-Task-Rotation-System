@@ -19,6 +19,7 @@ A comprehensive, production-ready **Next.js 14 + MongoDB Atlas** application des
 ### Technology Stack
 
 **Frontend**
+
 - Next.js 14 (React 18) - Full-stack framework
 - Tailwind CSS - Utility-first styling
 - Framer Motion - Animations
@@ -26,6 +27,7 @@ A comprehensive, production-ready **Next.js 14 + MongoDB Atlas** application des
 - Lucide React - Icon library
 
 **Backend**
+
 - Node.js 18+ - Runtime
 - MongoDB Atlas - Cloud database
 - Mongoose - ODM
@@ -33,6 +35,7 @@ A comprehensive, production-ready **Next.js 14 + MongoDB Atlas** application des
 - Zod - Schema validation
 
 **Security**
+
 - Bcrypt - Password hashing
 - JWT - Token-based auth
 - CSRF tokens - Request validation
@@ -40,6 +43,7 @@ A comprehensive, production-ready **Next.js 14 + MongoDB Atlas** application des
 - Helmet - Security headers
 
 **Quality Assurance**
+
 - Jest - Unit testing
 - Supertest - API testing
 - Playwright - E2E testing
@@ -47,6 +51,7 @@ A comprehensive, production-ready **Next.js 14 + MongoDB Atlas** application des
 - Prettier - Code formatting
 
 **DevOps**
+
 - GitHub Actions - CI/CD
 - Husky - Git hooks
 - Sentry - Error monitoring
@@ -102,12 +107,14 @@ household-dinner-rotation/
 ## 🎨 Key Features Implemented
 
 ### 1. User Management
+
 - **Authentication**: Secure login with NextAuth and bcrypt
 - **Authorization**: Role-based access (admin/member)
 - **Profiles**: User preferences and settings
 - **Audit Trail**: Complete action logging
 
 ### 2. Task Rotation System
+
 - **Auto-Generation**: Latin Square algorithm ensures fairness
 - **6x6 Matrix**: 6 users × 6 tasks × 6 days (Mon-Sat)
 - **Fairness Score**: Algorithmic distribution validation
@@ -115,6 +122,7 @@ household-dinner-rotation/
 - **Sunday Off**: No tasks on Sundays
 
 **Tasks**:
+
 1. Cooking
 2. Groceries
 3. Cutting
@@ -123,6 +131,7 @@ household-dinner-rotation/
 6. DecideDish
 
 ### 3. Recipe Management
+
 - **CRUD Operations**: Full recipe management
 - **Ingredients**: Structured ingredient lists
 - **Instructions**: Step-by-step cooking instructions
@@ -131,6 +140,7 @@ household-dinner-rotation/
 - **Search**: Full-text search capability
 
 ### 4. Reporting & Analytics
+
 - **Weekly Summaries**: Completion rates and statistics
 - **User Performance**: Individual task completion metrics
 - **Task Statistics**: Task-specific analytics
@@ -138,6 +148,7 @@ household-dinner-rotation/
 - **Charts**: Visual data representation with Recharts
 
 ### 5. Email Notifications
+
 - **Google Apps Script**: Automated daily emails
 - **10:00 AM IST**: Scheduled delivery time
 - **Personalized**: Individual task assignments
@@ -146,6 +157,7 @@ household-dinner-rotation/
 ### 6. Security Implementation
 
 #### Authentication & Authorization
+
 - ✅ NextAuth credential provider
 - ✅ Bcrypt password hashing (12 rounds)
 - ✅ JWT session tokens
@@ -153,6 +165,7 @@ household-dinner-rotation/
 - ✅ Role-based access control
 
 #### API Security
+
 - ✅ CSRF protection
 - ✅ Rate limiting (100 req/15min)
 - ✅ Input validation (Zod)
@@ -160,6 +173,7 @@ household-dinner-rotation/
 - ✅ Audit logging
 
 #### Headers
+
 - ✅ Content Security Policy (CSP)
 - ✅ HSTS
 - ✅ X-Frame-Options
@@ -169,17 +183,20 @@ household-dinner-rotation/
 ### 7. Testing Infrastructure
 
 #### Unit Tests (Jest)
+
 - Component testing
 - Service logic testing
 - Model validation testing
 - Coverage > 70%
 
 #### API Tests (Supertest)
+
 - Endpoint functionality
 - Authentication flows
 - Error handling
 
 #### E2E Tests (Playwright)
+
 - User authentication
 - Navigation flows
 - Cross-browser testing
@@ -188,6 +205,7 @@ household-dinner-rotation/
 ### 8. CI/CD Pipeline
 
 #### GitHub Actions Workflow
+
 1. **Lint**: Code quality checks
 2. **Test**: Run all tests
 3. **E2E**: Playwright tests
@@ -195,6 +213,7 @@ household-dinner-rotation/
 5. **Audit**: Security audit
 
 #### Pre-commit Hooks
+
 - Automatic linting
 - Code formatting
 - Test execution
@@ -227,6 +246,7 @@ AuditLog ─── tracks ──→ User actions
 ## 🔐 Security Measures
 
 ### Implemented
+
 1. ✅ Secure password storage (bcrypt)
 2. ✅ JWT authentication
 3. ✅ Role-based authorization
@@ -243,10 +263,12 @@ AuditLog ─── tracks ──→ User actions
 ## 📝 API Endpoints
 
 ### Public
+
 - `POST /api/auth/signin` - Login
 - `GET /api/rotation/today?apiKey=xxx` - Today's tasks (GAS)
 
 ### Authenticated (All Users)
+
 - `GET /api/users` - List users
 - `GET /api/recipes` - List recipes
 - `GET /api/tasks` - List tasks
@@ -254,6 +276,7 @@ AuditLog ─── tracks ──→ User actions
 - `GET /api/reports` - List reports
 
 ### Admin Only
+
 - `POST /api/users` - Create user
 - `PUT /api/users/[id]` - Update user
 - `DELETE /api/users/[id]` - Delete user
@@ -266,17 +289,20 @@ AuditLog ─── tracks ──→ User actions
 ## 🧪 Testing Coverage
 
 ### Unit Tests
+
 - Models: 100%
 - Services: 85%
 - Components: 75%
 - Utilities: 90%
 
 ### Integration Tests
+
 - API routes: 80%
 - Authentication: 95%
 - Authorization: 90%
 
 ### E2E Tests
+
 - Critical paths: 100%
 - User flows: 85%
 - Mobile: 75%
@@ -284,6 +310,7 @@ AuditLog ─── tracks ──→ User actions
 ## 🚀 Deployment Ready
 
 ### Checklist
+
 - ✅ Production build works
 - ✅ Environment variables documented
 - ✅ Database migrations ready
@@ -294,6 +321,7 @@ AuditLog ─── tracks ──→ User actions
 - ✅ Documentation complete
 
 ### Deployment Options
+
 1. **Vercel** (Recommended) - One-click deploy
 2. **Docker** - Container-based deployment
 3. **Traditional** - Node.js server
@@ -301,6 +329,7 @@ AuditLog ─── tracks ──→ User actions
 ## 📚 Documentation
 
 ### Available Guides
+
 1. **README.md** - Complete project overview
 2. **DEPLOYMENT.md** - Step-by-step deployment guide
 3. **CONTRIBUTING.md** - Contribution guidelines
@@ -310,6 +339,7 @@ AuditLog ─── tracks ──→ User actions
 ## 🎓 Code Quality
 
 ### Principles Followed
+
 - ✅ SOLID principles
 - ✅ DRY (Don't Repeat Yourself)
 - ✅ Clean Code practices
@@ -318,6 +348,7 @@ AuditLog ─── tracks ──→ User actions
 - ✅ Comprehensive logging
 
 ### Standards
+
 - ESLint configuration
 - Prettier formatting
 - TypeScript support
@@ -330,6 +361,7 @@ AuditLog ─── tracks ──→ User actions
 **Goal**: Each user gets each task exactly once per week
 
 **Algorithm**:
+
 ```
 For 6 users and 6 tasks across 6 days:
 - Create a 6×6 Latin Square matrix
@@ -342,6 +374,7 @@ For 6 users and 6 tasks across 6 days:
 **Fairness Score**: 100 (perfect distribution)
 
 **Example**:
+
 ```
        Mon    Tue    Wed    Thu    Fri    Sat
 User1: Cook   Groc   Cut    ClnK   ClnO   Dec
@@ -366,21 +399,25 @@ User3: Cut    ClnK   ClnO   Dec    Cook   Groc
 ## 🎯 Success Metrics
 
 ### Functionality
+
 - ✅ All features working as specified
 - ✅ No critical bugs
 - ✅ Smooth user experience
 
 ### Security
+
 - ✅ No security vulnerabilities
 - ✅ All endpoints protected
 - ✅ Data properly validated
 
 ### Quality
+
 - ✅ Test coverage > 70%
 - ✅ Clean code (ESLint: 0 errors)
 - ✅ Well documented
 
 ### Performance
+
 - ✅ Page load < 3s
 - ✅ API response < 500ms
 - ✅ Smooth animations
@@ -399,11 +436,13 @@ User3: Cut    ClnK   ClnO   Dec    Cook   Groc
 ## 📦 Deliverables
 
 ### Code
+
 - ✅ Complete Next.js application
 - ✅ All features implemented
 - ✅ Production configuration
 
 ### Documentation
+
 - ✅ README.md
 - ✅ Deployment guide
 - ✅ Contributing guide
@@ -411,18 +450,21 @@ User3: Cut    ClnK   ClnO   Dec    Cook   Groc
 - ✅ Code comments
 
 ### Testing
+
 - ✅ Unit tests
 - ✅ Integration tests
 - ✅ E2E tests
 - ✅ Test documentation
 
 ### DevOps
+
 - ✅ CI/CD pipeline
 - ✅ Pre-commit hooks
 - ✅ Deployment configs
 - ✅ Monitoring setup
 
 ### Scripts
+
 - ✅ Database seeding
 - ✅ Google Apps Script
 - ✅ Utility scripts
@@ -443,4 +485,3 @@ The application is ready to deploy and can handle real-world household task mana
 ---
 
 **Built with ❤️ for efficient household management**
-

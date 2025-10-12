@@ -4,7 +4,7 @@ import { withSentryConfig } from '@sentry/nextjs';
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
-  
+
   // Security headers
   async headers() {
     return [
@@ -13,31 +13,31 @@ const nextConfig = {
         headers: [
           {
             key: 'X-DNS-Prefetch-Control',
-            value: 'on'
+            value: 'on',
           },
           {
             key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload'
+            value: 'max-age=63072000; includeSubDomains; preload',
           },
           {
             key: 'X-Frame-Options',
-            value: 'SAMEORIGIN'
+            value: 'SAMEORIGIN',
           },
           {
             key: 'X-Content-Type-Options',
-            value: 'nosniff'
+            value: 'nosniff',
           },
           {
             key: 'X-XSS-Protection',
-            value: '1; mode=block'
+            value: '1; mode=block',
           },
           {
             key: 'Referrer-Policy',
-            value: 'strict-origin-when-cross-origin'
+            value: 'strict-origin-when-cross-origin',
           },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()'
+            value: 'camera=(), microphone=(), geolocation=()',
           },
           {
             key: 'Content-Security-Policy',
@@ -48,11 +48,11 @@ const nextConfig = {
               "img-src 'self' data: https:",
               "font-src 'self' data:",
               "connect-src 'self' https://vitals.vercel-insights.com",
-              "frame-ancestors 'self'"
-            ].join('; ')
-          }
-        ]
-      }
+              "frame-ancestors 'self'",
+            ].join('; '),
+          },
+        ],
+      },
     ];
   },
 
@@ -70,13 +70,16 @@ const nextConfig = {
   },
 };
 
-// Sentry configuration
+// Sentry configuration - only enable if DSN is configured
 const sentryWebpackPluginOptions = {
   silent: true,
   org: 'your-org',
   project: 'household-rotation',
   hideSourceMaps: true,
+  dryRun: !process.env.SENTRY_AUTH_TOKEN, // Skip upload if not configured
 };
 
-export default withSentryConfig(nextConfig, sentryWebpackPluginOptions);
-
+// Only wrap with Sentry if DSN is provided
+export default process.env.NEXT_PUBLIC_SENTRY_DSN
+  ? withSentryConfig(nextConfig, sentryWebpackPluginOptions)
+  : nextConfig;

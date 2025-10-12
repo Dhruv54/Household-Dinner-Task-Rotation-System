@@ -34,8 +34,14 @@ async function seed() {
     // Create member users
     const memberPassword = await bcrypt.hash('member123', 12);
     const members = [];
-    const memberNames = ['Alice Johnson', 'Bob Smith', 'Carol Williams', 'David Brown', 'Emma Davis'];
-    
+    const memberNames = [
+      'Alice Johnson',
+      'Bob Smith',
+      'Carol Williams',
+      'David Brown',
+      'Emma Davis',
+    ];
+
     for (let i = 0; i < 5; i++) {
       const member = await User.create({
         name: memberNames[i],
@@ -110,7 +116,10 @@ async function seed() {
           { name: 'Parmesan', quantity: '100', unit: 'g' },
         ],
         instructions: [
-          { step: 1, description: 'Cook pasta according to package instructions' },
+          {
+            step: 1,
+            description: 'Cook pasta according to package instructions',
+          },
           { step: 2, description: 'Fry bacon until crispy' },
           { step: 3, description: 'Mix eggs with cheese' },
           { step: 4, description: 'Combine all ingredients while hot' },
@@ -194,4 +203,3 @@ async function seed() {
 }
 
 seed();
-

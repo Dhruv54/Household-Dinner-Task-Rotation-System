@@ -15,8 +15,10 @@ async function clearRotations() {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('✅ Connected to MongoDB\n');
 
-    const result = await mongoose.connection.db.collection('rotations').deleteMany({});
-    
+    const result = await mongoose.connection.db
+      .collection('rotations')
+      .deleteMany({});
+
     console.log(`🗑️  Deleted ${result.deletedCount} rotation(s)`);
     console.log('✅ All rotations cleared!\n');
     console.log('You can now generate a new rotation.\n');
@@ -30,4 +32,3 @@ async function clearRotations() {
 }
 
 clearRotations();
-

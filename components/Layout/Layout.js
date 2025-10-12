@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Sidebar from './Sidebar';
 import Header from './Header';
-import { Menu } from 'lucide-react';
 
 export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -55,4 +54,3 @@ export default function Layout({ children }) {
     </div>
   );
 }
-

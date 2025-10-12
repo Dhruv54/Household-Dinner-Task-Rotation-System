@@ -40,6 +40,7 @@ NODE_ENV=development
 ```
 
 **Quick secret generation:**
+
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
@@ -51,6 +52,7 @@ npm run seed
 ```
 
 This creates:
+
 - ✅ 1 admin user: `admin@household.com` / `admin123`
 - ✅ 5 member users: `member1@household.com` to `member5@household.com` / `member123`
 - ✅ 6 tasks (Cooking, Groceries, Cutting, etc.)
@@ -67,15 +69,18 @@ Open [http://localhost:3000](http://localhost:3000) 🎉
 ## First Steps
 
 ### 1. Login
+
 - Go to http://localhost:3000/login
 - Use: `admin@household.com` / `admin123`
 
 ### 2. Generate Your First Rotation
+
 - Click **Rotation** in sidebar
 - Click **Generate Rotation** button
 - View the weekly task assignments
 
 ### 3. Explore Features
+
 - 📊 **Dashboard**: See today's tasks and stats
 - 🍳 **Recipes**: Browse and manage recipes
 - 📅 **Rotation**: View task assignments
@@ -103,6 +108,7 @@ curl -X POST http://localhost:3000/api/users \
 ### Create a Recipe (Admin Only)
 
 Navigate to **Recipes** → **Add Recipe** and fill in:
+
 - Name
 - Description
 - Ingredients
@@ -138,12 +144,14 @@ npm run test:e2e
 ### "Cannot connect to MongoDB"
 
 **Solution**: Check your `MONGODB_URI` in `.env.local`
+
 - Ensure IP is whitelisted in MongoDB Atlas
 - Verify username/password are correct
 
 ### "Authentication failed"
 
-**Solution**: 
+**Solution**:
+
 ```bash
 # Re-seed the database
 npm run seed
@@ -152,6 +160,7 @@ npm run seed
 ### "Port 3000 is already in use"
 
 **Solution**:
+
 ```bash
 # Kill process on port 3000
 # On Mac/Linux:
@@ -168,6 +177,7 @@ PORT=3001 npm run dev
 ### Build errors
 
 **Solution**:
+
 ```bash
 # Clear cache and reinstall
 rm -rf node_modules .next
@@ -248,4 +258,3 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions.
 **You're all set! Happy rotating! 🎉**
 
 Need help? Check the [README](./README.md) or open an issue.
-

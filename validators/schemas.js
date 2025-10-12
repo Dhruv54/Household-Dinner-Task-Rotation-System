@@ -126,10 +126,11 @@ export const rotationGenerateSchema = z.object({
 
 export const assignmentUpdateSchema = z.object({
   assignmentId: z.string().regex(/^[0-9a-fA-F]{24}$/),
-  status: z
-    .enum(['pending', 'in-progress', 'completed', 'skipped'])
+  status: z.enum(['pending', 'in-progress', 'completed', 'skipped']).optional(),
+  dish: z
+    .string()
+    .regex(/^[0-9a-fA-F]{24}$/)
     .optional(),
-  dish: z.string().regex(/^[0-9a-fA-F]{24}$/).optional(),
   notes: z.string().optional(),
 });
 
@@ -162,4 +163,3 @@ export const dateRangeSchema = z.object({
   startDate: z.string().datetime().or(z.date()),
   endDate: z.string().datetime().or(z.date()),
 });
-

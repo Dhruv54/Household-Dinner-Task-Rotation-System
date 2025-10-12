@@ -44,4 +44,3 @@ export default function Header({ onMenuClick, user }) {
     </header>
   );
 }
-

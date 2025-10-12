@@ -39,33 +39,39 @@ We are committed to providing a welcoming and inclusive environment for all cont
 ### Setup Development Environment
 
 1. **Fork the repository**
+
    ```bash
    # Click "Fork" on GitHub
    ```
 
 2. **Clone your fork**
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/household-dinner-rotation.git
    cd household-dinner-rotation
    ```
 
 3. **Add upstream remote**
+
    ```bash
    git remote add upstream https://github.com/ORIGINAL_OWNER/household-dinner-rotation.git
    ```
 
 4. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 5. **Set up environment**
+
    ```bash
    cp .env.example .env.local
    # Edit .env.local with your configuration
    ```
 
 6. **Seed database**
+
    ```bash
    npm run seed
    ```
@@ -143,21 +149,20 @@ git push origin feature/your-feature-name
 - Keep functions small and focused
 
 **Good Example:**
+
 ```javascript
 export default function UserCard({ user, onEdit }) {
   const { name, email, role } = user;
-  
+
   const handleClick = () => {
     onEdit(user.id);
   };
-  
+
   return (
     <div className="card">
       <h3>{name}</h3>
       <p>{email}</p>
-      <Badge variant={role === 'admin' ? 'primary' : 'secondary'}>
-        {role}
-      </Badge>
+      <Badge variant={role === 'admin' ? 'primary' : 'secondary'}>{role}</Badge>
       <Button onClick={handleClick}>Edit</Button>
     </div>
   );
@@ -172,6 +177,7 @@ export default function UserCard({ user, onEdit }) {
 - Use semantic color names
 
 **Good Example:**
+
 ```jsx
 <div className="flex items-center justify-between p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow">
   <h2 className="text-xl font-bold text-gray-900">Title</h2>
@@ -188,6 +194,7 @@ export default function UserCard({ user, onEdit }) {
 - Document with comments
 
 **Good Example:**
+
 ```javascript
 import { withAuth } from '@/lib/middleware/auth';
 import { asyncHandler } from '@/lib/middleware/errorHandler';
@@ -198,7 +205,7 @@ async function handler(req, res) {
 
   if (req.method === 'PUT') {
     const validated = await userUpdateSchema.parseAsync(req.body);
-    
+
     const user = await User.findByIdAndUpdate(
       req.query.id,
       { $set: validated },
@@ -287,21 +294,26 @@ Before submitting a PR, ensure:
 
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Breaking change
 - [ ] Documentation update
 
 ## Testing
+
 How to test these changes
 
 ## Screenshots (if applicable)
+
 Add screenshots here
 
 ## Checklist
+
 - [ ] Tests pass
 - [ ] Linter passes
 - [ ] Documentation updated
@@ -342,7 +354,7 @@ describe('POST /api/users', () => {
       .post('/api/users')
       .send({ name: 'Test', email: 'test@example.com', password: 'pass123' })
       .expect(201);
-    
+
     expect(res.body.user.name).toBe('Test');
   });
 });
@@ -358,7 +370,7 @@ test('user can log in and view dashboard', async ({ page }) => {
   await page.fill('input[type="email"]', 'admin@household.com');
   await page.fill('input[type="password"]', 'admin123');
   await page.click('button[type="submit"]');
-  
+
   await expect(page).toHaveURL('/');
   await expect(page.locator('h1')).toContainText('Dashboard');
 });
@@ -377,6 +389,7 @@ npm test -- --coverage
 ### Code Comments
 
 Add comments for:
+
 - Complex algorithms
 - Non-obvious decisions
 - Important warnings
@@ -396,7 +409,12 @@ Document functions:
  * @returns {Promise<Rotation>} The created rotation document
  * @throws {Error} If rotation already exists or invalid input
  */
-async function generateWeeklyRotation(weekStartDate, userIds, taskIds, generatedBy) {
+async function generateWeeklyRotation(
+  weekStartDate,
+  userIds,
+  taskIds,
+  generatedBy
+) {
   // Implementation
 }
 ```
@@ -404,6 +422,7 @@ async function generateWeeklyRotation(weekStartDate, userIds, taskIds, generated
 ### README Updates
 
 Update README.md if you:
+
 - Add new features
 - Change setup process
 - Modify API endpoints
@@ -418,4 +437,3 @@ Update README.md if you:
 ## Thank You!
 
 Your contributions make this project better for everyone. We appreciate your time and effort! 🎉
-

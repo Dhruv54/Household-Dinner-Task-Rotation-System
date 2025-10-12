@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
-import Card, { CardHeader, CardBody } from '@/components/UI/Card';
+import Card, { CardBody } from '@/components/UI/Card';
 import Button from '@/components/UI/Button';
 import Table, {
   TableHead,
@@ -29,6 +29,7 @@ export default function Users() {
     if (status === 'authenticated') {
       fetchUsers();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
   const fetchUsers = async () => {
@@ -39,7 +40,7 @@ export default function Users() {
         setUsers(data.users);
       }
     } catch (error) {
-      console.error('Failed to fetch users:', error);
+      //console.error('Failed to fetch users:', error);
     } finally {
       setLoading(false);
     }
@@ -97,16 +98,12 @@ export default function Users() {
                   </TableCell>
                   <TableCell>{user.email}</TableCell>
                   <TableCell>
-                    <Badge
-                      variant={user.role === 'admin' ? 'primary' : 'gray'}
-                    >
+                    <Badge variant={user.role === 'admin' ? 'primary' : 'gray'}>
                       {user.role}
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      variant={user.isActive ? 'success' : 'danger'}
-                    >
+                    <Badge variant={user.isActive ? 'success' : 'danger'}>
                       {user.isActive ? 'Active' : 'Inactive'}
                     </Badge>
                   </TableCell>
@@ -137,4 +134,3 @@ export default function Users() {
     </div>
   );
 }
-

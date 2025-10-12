@@ -13,7 +13,12 @@ export class RotationService {
    * Algorithm: Round-robin with fairness constraints
    * Each user gets each task exactly once per week
    */
-  static async generateWeeklyRotation(weekStartDate, userIds, taskIds, generatedBy) {
+  static async generateWeeklyRotation(
+    weekStartDate,
+    userIds,
+    taskIds,
+    generatedBy
+  ) {
     const startDate = startOfWeek(new Date(weekStartDate), { weekStartsOn: 1 }); // Monday
     const weekNumber = getWeek(startDate, { weekStartsOn: 1 });
     const year = getYear(startDate);
@@ -33,11 +38,7 @@ export class RotationService {
     }
 
     // Generate assignments using Latin Square for fairness
-    const assignments = this.generateLatinSquare(
-      userIds,
-      taskIds,
-      startDate
-    );
+    const assignments = this.generateLatinSquare(userIds, taskIds, startDate);
 
     const rotation = await Rotation.create({
       weekStartDate: startDate,
@@ -62,7 +63,14 @@ export class RotationService {
    * Latin Square algorithm ensures each user gets each task exactly once
    */
   static generateLatinSquare(userIds, taskIds, startDate) {
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const days = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+    ];
     const assignments = [];
 
     // Shuffle arrays to add randomness
@@ -73,7 +81,7 @@ export class RotationService {
     for (let dayIndex = 0; dayIndex < 6; dayIndex++) {
       for (let userIndex = 0; userIndex < 6; userIndex++) {
         const taskIndex = (dayIndex + userIndex) % 6;
-        
+
         assignments.push({
           user: shuffledUsers[userIndex],
           task: shuffledTasks[taskIndex],
@@ -131,17 +139,17 @@ export class RotationService {
         .populate({
           path: 'assignments.user',
           model: User,
-          select: 'name email'
+          select: 'name email',
         })
         .populate({
           path: 'assignments.task',
           model: Task,
-          select: 'name category description'
+          select: 'name category description',
         })
         .populate({
           path: 'generatedBy',
           model: User,
-          select: 'name email'
+          select: 'name email',
         })
         .lean();
 
@@ -177,7 +185,7 @@ export class RotationService {
   static async getTodayAssignments() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    
+
     const rotation = await Rotation.findOne({
       'assignments.date': {
         $gte: today,
@@ -188,16 +196,16 @@ export class RotationService {
       .populate({
         path: 'assignments.user',
         model: User,
-        select: 'name email phoneNumber'
+        select: 'name email phoneNumber',
       })
       .populate({
         path: 'assignments.task',
         model: Task,
-        select: 'name description category'
+        select: 'name description category',
       })
       .populate({
         path: 'assignments.dish',
-        model: Dish
+        model: Dish,
       })
       .lean();
 
@@ -217,13 +225,13 @@ export class RotationService {
    */
   static async updateAssignment(rotationId, assignmentId, updates) {
     const rotation = await Rotation.findById(rotationId);
-    
+
     if (!rotation) {
       throw new Error('Rotation not found');
     }
 
     const assignment = rotation.assignments.id(assignmentId);
-    
+
     if (!assignment) {
       throw new Error('Assignment not found');
     }
@@ -246,12 +254,12 @@ export class RotationService {
       .populate({
         path: 'assignments.user',
         model: User,
-        select: 'name'
+        select: 'name',
       })
       .populate({
         path: 'assignments.task',
         model: Task,
-        select: 'name'
+        select: 'name',
       });
 
     if (!rotation) {
@@ -260,18 +268,19 @@ export class RotationService {
 
     const stats = {
       total: rotation.assignments.length,
-      completed: rotation.assignments.filter(a => a.status === 'completed').length,
+      completed: rotation.assignments.filter(a => a.status === 'completed')
+        .length,
       pending: rotation.assignments.filter(a => a.status === 'pending').length,
-      inProgress: rotation.assignments.filter(a => a.status === 'in-progress').length,
+      inProgress: rotation.assignments.filter(a => a.status === 'in-progress')
+        .length,
       skipped: rotation.assignments.filter(a => a.status === 'skipped').length,
       completionRate: 0,
       userStats: {},
       taskStats: {},
     };
 
-    stats.completionRate = stats.total > 0 
-      ? ((stats.completed / stats.total) * 100).toFixed(2)
-      : 0;
+    stats.completionRate =
+      stats.total > 0 ? ((stats.completed / stats.total) * 100).toFixed(2) : 0;
 
     // User statistics
     rotation.assignments.forEach(assignment => {
@@ -297,4 +306,3 @@ export class RotationService {
 }
 
 export default RotationService;
-

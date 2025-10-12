@@ -18,89 +18,86 @@ async function handler(req, res) {
 }
 
 async function getRecipes(req, res) {
-  try {
-    const { page = 1, limit = 10, sortBy = 'createdAt', sortOrder = 'desc' } = 
-      await paginationSchema.parseAsync(req.query);
+  const {
+    page = 1,
+    limit = 10,
+    sortBy = 'createdAt',
+    sortOrder = 'desc',
+  } = await paginationSchema.parseAsync(req.query);
 
-    const skip = (page - 1) * limit;
-    const sort = { [sortBy]: sortOrder === 'asc' ? 1 : -1 };
+  const skip = (page - 1) * limit;
+  const sort = { [sortBy]: sortOrder === 'asc' ? 1 : -1 };
 
-    const query = { isActive: true };
+  const query = { isActive: true };
 
-    // Search functionality
-    if (req.query.search) {
-      query.$text = { $search: req.query.search };
-    }
-
-    if (req.query.difficulty) {
-      query.difficulty = req.query.difficulty;
-    }
-
-    if (req.query.cuisine) {
-      query.cuisine = req.query.cuisine;
-    }
-
-    const [recipes, total] = await Promise.all([
-      Recipe.find(query)
-        .populate('createdBy', 'name email')
-        .sort(sort)
-        .skip(skip)
-        .limit(limit)
-        .lean(),
-      Recipe.countDocuments(query),
-    ]);
-
-    await AuditService.log({
-      user: req.user,
-      action: 'READ',
-      resource: 'Recipe',
-      ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
-      userAgent: req.headers['user-agent'],
-    });
-
-    return res.status(200).json({
-      recipes,
-      pagination: {
-        page,
-        limit,
-        total,
-        pages: Math.ceil(total / limit),
-      },
-    });
-  } catch (error) {
-    throw error;
+  // Search functionality
+  if (req.query.search) {
+    query.$text = { $search: req.query.search };
   }
+
+  if (req.query.difficulty) {
+    query.difficulty = req.query.difficulty;
+  }
+
+  if (req.query.cuisine) {
+    query.cuisine = req.query.cuisine;
+  }
+
+  const [recipes, total] = await Promise.all([
+    Recipe.find(query)
+      .populate('createdBy', 'name email')
+      .sort(sort)
+      .skip(skip)
+      .limit(limit)
+      .lean(),
+    Recipe.countDocuments(query),
+  ]);
+
+  await AuditService.log({
+    user: req.user,
+    action: 'READ',
+    resource: 'Recipe',
+    ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+    userAgent: req.headers['user-agent'],
+  });
+
+  return res.status(200).json({
+    recipes,
+    pagination: {
+      page,
+      limit,
+      total,
+      pages: Math.ceil(total / limit),
+    },
+  });
 }
 
 async function createRecipe(req, res) {
-  try {
-    const validated = await recipeCreateSchema.parseAsync(req.body);
-    
-    const recipe = await Recipe.create({
-      ...validated,
-      createdBy: req.user.id,
-    });
+  const validated = await recipeCreateSchema.parseAsync(req.body);
 
-    await AuditService.log({
-      user: req.user,
-      action: 'CREATE',
-      resource: 'Recipe',
-      resourceId: recipe._id,
-      details: { name: recipe.name },
-      ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
-      userAgent: req.headers['user-agent'],
-    });
+  const recipe = await Recipe.create({
+    ...validated,
+    createdBy: req.user.id,
+  });
 
-    return res.status(201).json({ recipe });
-  } catch (error) {
-    throw error;
-  }
+  await AuditService.log({
+    user: req.user,
+    action: 'CREATE',
+    resource: 'Recipe',
+    resourceId: recipe._id,
+    details: { name: recipe.name },
+    ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+    userAgent: req.headers['user-agent'],
+  });
+
+  return res.status(201).json({ recipe });
 }
 
-export default asyncHandler(withAuth(async (req, res) => {
-  if (req.method === 'POST') {
-    return withAdmin(handler)(req, res);
-  }
-  return handler(req, res);
-}));
-
+export default asyncHandler(
+  withAuth(async (req, res) => {
+    if (req.method === 'POST') {
+      return withAdmin(handler)(req, res);
+    }
+    return handler(req, res);
+  })
+);

@@ -18,76 +18,69 @@ async function handler(req, res) {
 }
 
 async function getTasks(req, res) {
-  try {
-    const { page = 1, limit = 50, sortBy = 'name', sortOrder = 'asc' } = 
-      await paginationSchema.parseAsync(req.query);
+  const {
+    page = 1,
+    limit = 50,
+    sortBy = 'name',
+    sortOrder = 'asc',
+  } = await paginationSchema.parseAsync(req.query);
 
-    const skip = (page - 1) * limit;
-    const sort = { [sortBy]: sortOrder === 'asc' ? 1 : -1 };
+  const skip = (page - 1) * limit;
+  const sort = { [sortBy]: sortOrder === 'asc' ? 1 : -1 };
 
-    const query = { isActive: true };
+  const query = { isActive: true };
 
-    if (req.query.category) {
-      query.category = req.query.category;
-    }
-
-    const [tasks, total] = await Promise.all([
-      Task.find(query)
-        .sort(sort)
-        .skip(skip)
-        .limit(limit)
-        .lean(),
-      Task.countDocuments(query),
-    ]);
-
-    await AuditService.log({
-      user: req.user,
-      action: 'READ',
-      resource: 'Task',
-      ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
-      userAgent: req.headers['user-agent'],
-    });
-
-    return res.status(200).json({
-      tasks,
-      pagination: {
-        page,
-        limit,
-        total,
-        pages: Math.ceil(total / limit),
-      },
-    });
-  } catch (error) {
-    throw error;
+  if (req.query.category) {
+    query.category = req.query.category;
   }
+
+  const [tasks, total] = await Promise.all([
+    Task.find(query).sort(sort).skip(skip).limit(limit).lean(),
+    Task.countDocuments(query),
+  ]);
+
+  await AuditService.log({
+    user: req.user,
+    action: 'READ',
+    resource: 'Task',
+    ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+    userAgent: req.headers['user-agent'],
+  });
+
+  return res.status(200).json({
+    tasks,
+    pagination: {
+      page,
+      limit,
+      total,
+      pages: Math.ceil(total / limit),
+    },
+  });
 }
 
 async function createTask(req, res) {
-  try {
-    const validated = await taskCreateSchema.parseAsync(req.body);
-    
-    const task = await Task.create(validated);
+  const validated = await taskCreateSchema.parseAsync(req.body);
 
-    await AuditService.log({
-      user: req.user,
-      action: 'CREATE',
-      resource: 'Task',
-      resourceId: task._id,
-      details: { name: task.name },
-      ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
-      userAgent: req.headers['user-agent'],
-    });
+  const task = await Task.create(validated);
 
-    return res.status(201).json({ task });
-  } catch (error) {
-    throw error;
-  }
+  await AuditService.log({
+    user: req.user,
+    action: 'CREATE',
+    resource: 'Task',
+    resourceId: task._id,
+    details: { name: task.name },
+    ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+    userAgent: req.headers['user-agent'],
+  });
+
+  return res.status(201).json({ task });
 }
 
-export default asyncHandler(withAuth(async (req, res) => {
-  if (req.method === 'POST') {
-    return withAdmin(handler)(req, res);
-  }
-  return handler(req, res);
-}));
-
+export default asyncHandler(
+  withAuth(async (req, res) => {
+    if (req.method === 'POST') {
+      return withAdmin(handler)(req, res);
+    }
+    return handler(req, res);
+  })
+);

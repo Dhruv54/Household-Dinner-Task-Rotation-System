@@ -91,10 +91,11 @@ async function deleteDish(req, res, id) {
   return res.status(200).json({ message: 'Dish deleted successfully' });
 }
 
-export default asyncHandler(withAuth(async (req, res) => {
-  if (['PUT', 'DELETE'].includes(req.method)) {
-    return withAdmin(handler)(req, res);
-  }
-  return handler(req, res);
-}));
-
+export default asyncHandler(
+  withAuth(async (req, res) => {
+    if (['PUT', 'DELETE'].includes(req.method)) {
+      return withAdmin(handler)(req, res);
+    }
+    return handler(req, res);
+  })
+);

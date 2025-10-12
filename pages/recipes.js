@@ -1,15 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
-import Card, { CardHeader, CardBody } from '@/components/UI/Card';
+import Card, { CardBody } from '@/components/UI/Card';
 import Button from '@/components/UI/Button';
-import Table, {
-  TableHead,
-  TableBody,
-  TableRow,
-  TableHeader,
-  TableCell,
-} from '@/components/UI/Table';
 import { Plus, Clock, Users } from 'lucide-react';
 
 export default function Recipes() {
@@ -27,6 +20,7 @@ export default function Recipes() {
     if (status === 'authenticated') {
       fetchRecipes();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
   const fetchRecipes = async () => {
@@ -37,7 +31,7 @@ export default function Recipes() {
         setRecipes(data.recipes);
       }
     } catch (error) {
-      console.error('Failed to fetch recipes:', error);
+      //console.error('Failed to fetch recipes:', error);
     } finally {
       setLoading(false);
     }
@@ -117,4 +111,3 @@ export default function Recipes() {
     </div>
   );
 }
-

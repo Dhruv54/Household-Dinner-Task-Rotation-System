@@ -97,4 +97,3 @@ const RecipeSchema = new mongoose.Schema(
 RecipeSchema.index({ name: 'text', description: 'text', cuisine: 'text' });
 
 export default mongoose.models.Recipe || mongoose.model('Recipe', RecipeSchema);
-

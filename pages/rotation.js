@@ -11,7 +11,7 @@ import Table, {
   TableCell,
 } from '@/components/UI/Table';
 import { StatusBadge } from '@/components/UI/Badge';
-import { Calendar, Plus, RefreshCw } from 'lucide-react';
+import { Calendar, Plus } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function Rotation() {
@@ -30,6 +30,7 @@ export default function Rotation() {
     if (status === 'authenticated') {
       fetchCurrentRotation();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
   const fetchCurrentRotation = async () => {
@@ -40,7 +41,7 @@ export default function Rotation() {
         setRotation(data.rotation);
       }
     } catch (error) {
-      console.error('Failed to fetch rotation:', error);
+      //console.error('Failed to fetch rotation:', error);
     } finally {
       setLoading(false);
     }
@@ -66,12 +67,16 @@ export default function Rotation() {
       const tasksData = await tasksRes.json();
 
       if (!usersData.users || usersData.users.length < 6) {
-        alert(`Only ${usersData.users?.length || 0} users found. Need exactly 6 users. Please run: npm run seed`);
+        alert(
+          `Only ${usersData.users?.length || 0} users found. Need exactly 6 users. Please run: npm run seed`
+        );
         return;
       }
 
       if (!tasksData.tasks || tasksData.tasks.length < 6) {
-        alert(`Only ${tasksData.tasks?.length || 0} tasks found. Need exactly 6 tasks. Please run: npm run seed`);
+        alert(
+          `Only ${tasksData.tasks?.length || 0} tasks found. Need exactly 6 tasks. Please run: npm run seed`
+        );
         return;
       }
 
@@ -94,7 +99,11 @@ export default function Rotation() {
       } else {
         const error = await res.json();
         if (error.error?.includes('already exists')) {
-          if (confirm('A rotation already exists for this week. Would you like to clear it and create a new one?')) {
+          if (
+            confirm(
+              'A rotation already exists for this week. Would you like to clear it and create a new one?'
+            )
+          ) {
             await handleClearRotations();
             // Retry generation after clearing
             setTimeout(() => handleGenerateRotation(), 1000);
@@ -104,7 +113,7 @@ export default function Rotation() {
         }
       }
     } catch (error) {
-      console.error('Error generating rotation:', error);
+      //console.error('Error generating rotation:', error);
       alert('An error occurred: ' + error.message);
     } finally {
       setGenerating(false);
@@ -127,7 +136,7 @@ export default function Rotation() {
         alert('Failed to clear rotations');
       }
     } catch (error) {
-      console.error('Error clearing rotations:', error);
+      //console.error('Error clearing rotations:', error);
       alert('An error occurred');
     }
   };
@@ -169,11 +178,7 @@ export default function Rotation() {
         </div>
         {session?.user?.role === 'admin' && (
           <div className="flex space-x-2">
-            <Button
-              onClick={handleClearRotations}
-              variant="danger"
-              size="sm"
-            >
+            <Button onClick={handleClearRotations} variant="danger" size="sm">
               Clear All
             </Button>
             <Button
@@ -286,4 +291,3 @@ export default function Rotation() {
     </div>
   );
 }
-

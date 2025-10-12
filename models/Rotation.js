@@ -94,4 +94,3 @@ RotationSchema.index({ year: 1, weekNumber: 1 });
 
 export default mongoose.models.Rotation ||
   mongoose.model('Rotation', RotationSchema);
-

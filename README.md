@@ -23,6 +23,7 @@ A comprehensive, production-ready **Next.js + MongoDB Atlas** application for ma
 ## ✨ Features
 
 ### Core Functionality
+
 - ✅ **Weekly Task Rotation**: Automatically generate fair task rotations for 6 users across 6 tasks (Monday-Saturday)
 - ✅ **Role-Based Access Control**: Admin (CRUD everything) and Member (view-only) roles
 - ✅ **Recipe Management**: Create and manage recipes linked to dishes
@@ -31,12 +32,14 @@ A comprehensive, production-ready **Next.js + MongoDB Atlas** application for ma
 - ✅ **Audit Logging**: Track all system actions for accountability
 
 ### User Experience
+
 - 📱 **Responsive Design**: Mobile-first UI with Tailwind CSS
 - 🎨 **Modern UI Components**: Built with Framer Motion animations
 - 📊 **Data Visualization**: Interactive charts with Recharts
 - 🎯 **Intuitive Navigation**: Sidebar navigation with Lucide icons
 
 ### Security & Quality
+
 - 🔐 **Secure Authentication**: NextAuth with bcrypt password hashing
 - 🛡️ **Security Headers**: CSP, CSRF protection, rate limiting
 - ✅ **Input Validation**: Zod schema validation
@@ -45,6 +48,7 @@ A comprehensive, production-ready **Next.js + MongoDB Atlas** application for ma
 - 🚀 **CI/CD Pipeline**: GitHub Actions with automated testing
 
 ### Automation
+
 - 📧 **Daily Email Notifications**: Google Apps Script sends task reminders at 10:00 AM IST
 - 🔄 **Auto-Rotation Generation**: Fair Latin Square algorithm
 - 📈 **Automated Reports**: Weekly performance summaries
@@ -52,6 +56,7 @@ A comprehensive, production-ready **Next.js + MongoDB Atlas** application for ma
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - **Framework**: Next.js 14 (React 18)
 - **Styling**: Tailwind CSS
 - **Animation**: Framer Motion
@@ -60,6 +65,7 @@ A comprehensive, production-ready **Next.js + MongoDB Atlas** application for ma
 - **Form Handling**: React Hooks
 
 ### Backend
+
 - **Runtime**: Node.js 18+
 - **Database**: MongoDB Atlas with Mongoose
 - **Authentication**: NextAuth.js
@@ -67,6 +73,7 @@ A comprehensive, production-ready **Next.js + MongoDB Atlas** application for ma
 - **Security**: Helmet, CSRF tokens, Rate limiting
 
 ### Testing & Quality
+
 - **Unit/Integration**: Jest + React Testing Library
 - **API Testing**: Supertest
 - **E2E Testing**: Playwright
@@ -74,6 +81,7 @@ A comprehensive, production-ready **Next.js + MongoDB Atlas** application for ma
 - **Pre-commit Hooks**: Husky + lint-staged
 
 ### DevOps
+
 - **CI/CD**: GitHub Actions
 - **Monitoring**: Sentry
 - **Email**: Google Apps Script
@@ -112,22 +120,26 @@ The project follows SOLID principles and clean architecture:
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/yourusername/household-dinner-rotation.git
    cd household-dinner-rotation
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Set up environment variables**
+
    ```bash
    cp .env.example .env.local
    ```
-   
+
    Edit `.env.local` with your configuration:
+
    ```env
    MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/household-rotation
    NEXTAUTH_URL=http://localhost:3000
@@ -136,10 +148,11 @@ The project follows SOLID principles and clean architecture:
    ```
 
 4. **Seed the database**
+
    ```bash
    npm run seed
    ```
-   
+
    This creates:
    - 1 admin user (admin@household.com / admin123)
    - 5 member users (member1@household.com to member5@household.com / member123)
@@ -147,6 +160,7 @@ The project follows SOLID principles and clean architecture:
    - 3 sample recipes
 
 5. **Run the development server**
+
    ```bash
    npm run dev
    ```
@@ -158,16 +172,16 @@ The project follows SOLID principles and clean architecture:
 
 ### Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `MONGODB_URI` | MongoDB Atlas connection string | Yes |
-| `NEXTAUTH_URL` | App URL (http://localhost:3000 for dev) | Yes |
-| `NEXTAUTH_SECRET` | Secret for JWT signing | Yes |
-| `API_SECRET_KEY` | Key for Google Apps Script API access | Yes |
-| `CSRF_SECRET` | Secret for CSRF token generation | Yes |
-| `NEXT_PUBLIC_SENTRY_DSN` | Sentry DSN for error tracking | No |
-| `RATE_LIMIT_MAX` | Max requests per window (default: 100) | No |
-| `RATE_LIMIT_WINDOW_MS` | Rate limit window in ms (default: 900000) | No |
+| Variable                 | Description                               | Required |
+| ------------------------ | ----------------------------------------- | -------- |
+| `MONGODB_URI`            | MongoDB Atlas connection string           | Yes      |
+| `NEXTAUTH_URL`           | App URL (http://localhost:3000 for dev)   | Yes      |
+| `NEXTAUTH_SECRET`        | Secret for JWT signing                    | Yes      |
+| `API_SECRET_KEY`         | Key for Google Apps Script API access     | Yes      |
+| `CSRF_SECRET`            | Secret for CSRF token generation          | Yes      |
+| `NEXT_PUBLIC_SENTRY_DSN` | Sentry DSN for error tracking             | No       |
+| `RATE_LIMIT_MAX`         | Max requests per window (default: 100)    | No       |
+| `RATE_LIMIT_WINDOW_MS`   | Rate limit window in ms (default: 900000) | No       |
 
 ### Generate Secrets
 
@@ -185,6 +199,7 @@ openssl rand -base64 32
 ## 📊 Database Models
 
 ### User
+
 ```javascript
 {
   name: String,
@@ -203,6 +218,7 @@ openssl rand -base64 32
 ```
 
 ### Task
+
 ```javascript
 {
   name: 'Cooking' | 'Groceries' | 'Cutting' | 'CleaningKitchen' | 'CleaningOther' | 'DecideDish',
@@ -215,6 +231,7 @@ openssl rand -base64 32
 ```
 
 ### Rotation
+
 ```javascript
 {
   weekStartDate: Date,
@@ -246,10 +263,12 @@ openssl rand -base64 32
 ## 🔌 API Endpoints
 
 ### Authentication
+
 - `POST /api/auth/signin` - Sign in
 - `POST /api/auth/signout` - Sign out
 
 ### Users (Admin only for POST/PUT/DELETE)
+
 - `GET /api/users` - List all users
 - `GET /api/users/[id]` - Get user by ID
 - `POST /api/users` - Create user
@@ -257,6 +276,7 @@ openssl rand -base64 32
 - `DELETE /api/users/[id]` - Delete user
 
 ### Recipes (Admin only for POST/PUT/DELETE)
+
 - `GET /api/recipes` - List recipes
 - `GET /api/recipes/[id]` - Get recipe by ID
 - `POST /api/recipes` - Create recipe
@@ -264,20 +284,24 @@ openssl rand -base64 32
 - `DELETE /api/recipes/[id]` - Delete recipe
 
 ### Tasks (Admin only for POST/PUT/DELETE)
+
 - `GET /api/tasks` - List tasks
 - `POST /api/tasks` - Create task
 
 ### Rotation (Admin only for POST)
+
 - `GET /api/rotation` - List rotations
 - `GET /api/rotation/current` - Get current week's rotation
 - `GET /api/rotation/today` - Get today's assignments (public with API key)
 - `POST /api/rotation` - Generate new rotation
 
 ### Reports (Admin only for POST)
+
 - `GET /api/reports` - List reports
 - `POST /api/reports` - Generate report
 
 ### Dishes (Admin only for POST/PUT/DELETE)
+
 - `GET /api/dishes` - List dishes
 - `GET /api/dishes/[id]` - Get dish by ID
 - `POST /api/dishes` - Create dish
@@ -287,6 +311,7 @@ openssl rand -base64 32
 ## 🔐 Authentication & Authorization
 
 ### NextAuth Configuration
+
 The app uses NextAuth with credentials provider:
 
 ```javascript
@@ -294,15 +319,17 @@ The app uses NextAuth with credentials provider:
 const result = await signIn('credentials', {
   email: 'user@example.com',
   password: 'password',
-  redirect: false
+  redirect: false,
 });
 ```
 
 ### Role-Based Access
+
 - **Admin**: Full CRUD access to all resources
 - **Member**: Read-only access (view dashboards, rotations, recipes)
 
 Middleware automatically enforces permissions:
+
 ```javascript
 // Requires authentication
 export default withAuth(handler);
@@ -316,6 +343,7 @@ export default withAdmin(handler);
 The system uses a **Latin Square algorithm** to ensure fair task distribution:
 
 ### Features
+
 - Each user gets each task exactly once per week
 - Randomized assignment order for variety
 - Fairness score calculation (0-100)
@@ -324,6 +352,7 @@ The system uses a **Latin Square algorithm** to ensure fair task distribution:
 - Sunday is a rest day
 
 ### Example Output
+
 ```
 Monday:    User1→Cooking, User2→Groceries, User3→Cutting, ...
 Tuesday:   User1→Groceries, User2→Cutting, User3→Cleaning, ...
@@ -334,6 +363,7 @@ Wednesday: User1→Cutting, User2→Cleaning, User3→Cooking, ...
 ## 🧪 Testing
 
 ### Run All Tests
+
 ```bash
 # Unit and integration tests
 npm test
@@ -352,6 +382,7 @@ npm run test:e2e:ui
 ```
 
 ### Test Structure
+
 ```
 __tests__/
   ├── pages/             # Page component tests
@@ -364,6 +395,7 @@ e2e/
 ```
 
 ### Coverage Goals
+
 - **Lines**: 70%+
 - **Functions**: 70%+
 - **Branches**: 70%+
@@ -374,6 +406,7 @@ e2e/
 ### Vercel (Recommended)
 
 1. **Push to GitHub**
+
    ```bash
    git push origin main
    ```
@@ -401,6 +434,7 @@ CMD ["npm", "start"]
 ```
 
 Build and run:
+
 ```bash
 docker build -t household-rotation .
 docker run -p 3000:3000 --env-file .env.local household-rotation
@@ -520,6 +554,7 @@ npm run audit        # Run npm audit
 5. Open a Pull Request
 
 ### Code Standards
+
 - Follow ESLint configuration
 - Write tests for new features
 - Update documentation
@@ -545,4 +580,3 @@ Built with ❤️ for household task management
 **Need Help?** Open an issue or contact the maintainers.
 
 **Happy Cooking! 🍳**
-

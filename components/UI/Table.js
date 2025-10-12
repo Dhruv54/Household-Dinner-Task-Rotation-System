@@ -11,7 +11,9 @@ export function TableHead({ children }) {
 }
 
 export function TableBody({ children }) {
-  return <tbody className="divide-y divide-gray-200 bg-white">{children}</tbody>;
+  return (
+    <tbody className="divide-y divide-gray-200 bg-white">{children}</tbody>
+  );
 }
 
 export function TableRow({ children, className = '' }) {
@@ -25,4 +27,3 @@ export function TableHeader({ children, className = '' }) {
 export function TableCell({ children, className = '' }) {
   return <td className={className}>{children}</td>;
 }
-

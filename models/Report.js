@@ -98,4 +98,3 @@ ReportSchema.index({ 'period.startDate': 1, 'period.endDate': 1 });
 ReportSchema.index({ type: 1, createdAt: -1 });
 
 export default mongoose.models.Report || mongoose.model('Report', ReportSchema);
-

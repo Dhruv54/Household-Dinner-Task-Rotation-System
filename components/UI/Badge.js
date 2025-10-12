@@ -1,4 +1,8 @@
-export default function Badge({ children, variant = 'primary', className = '' }) {
+export default function Badge({
+  children,
+  variant = 'primary',
+  className = '',
+}) {
   const variantClasses = {
     primary: 'badge-primary',
     success: 'badge-success',
@@ -28,4 +32,3 @@ export function StatusBadge({ status }) {
 
   return <Badge variant={config.variant}>{config.label}</Badge>;
 }
-

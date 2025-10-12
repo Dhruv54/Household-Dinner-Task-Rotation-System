@@ -55,4 +55,3 @@ const DishSchema = new mongoose.Schema(
 DishSchema.index({ scheduledDate: 1, status: 1 });
 
 export default mongoose.models.Dish || mongoose.model('Dish', DishSchema);
-
